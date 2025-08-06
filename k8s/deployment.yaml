@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: register-cs-application
+  namespace: register-cs
+  labels:
+    app: register-cs-application
+spec:
+  selector:
+    matchLabels:
+      app: register-cs-application
+  template:
+    metadata:
+      labels:
+        app: register-cs-application
+    spec:
+      containers:
+      - name: vault-application
+        image: lipun9/register-cs:v1
+        ports:
+        - containerPort: 8081
